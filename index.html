@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="author" content="شیما محمدی - دبستان دانش">
+<title>خانهٔ حروف و صداها | شیما محمدی</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--ink:#3b1f0a;color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink);background:linear-gradient(#35b6ff,#bff0ff 55%,#8ee04a 55%,#4ec92f);background-attachment:fixed;overflow-x:hidden}
+#bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#bg span{position:absolute;line-height:1;animation:fl 5s ease-in-out infinite alternate}
+@keyframes fl{to{transform:translateY(-14px) rotate(6deg)}}
+.hill{position:absolute;bottom:-18vh;border-radius:50%;width:90vw;height:40vh}
+.screen{display:none;position:relative;z-index:1;max-width:840px;margin:0 auto;padding:14px 10px 76px}
+.screen.on{display:block}
+.card{background:#fffbe6;border:6px solid #ff7a00;border-radius:28px;padding:18px;text-align:center;box-shadow:0 8px 0 #c25500}
+h1{margin:6px 0;font-size:clamp(30px,7vw,52px);color:#e4003a}
+.btn{font:inherit;font-weight:800;font-size:26px;color:#fff;background:#00b84a;border:5px solid #fff;border-radius:999px;padding:10px 34px;cursor:pointer;box-shadow:0 6px 0 #007a30;margin:8px 6px}
+.btn.b2{background:#2a6cff;box-shadow:0 6px 0 #1440a8}.btn.b3{background:#ff3d9a;box-shadow:0 6px 0 #a8135f}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;font-weight:800;font-size:22px}
+.pill{background:#fff;border:4px solid #ffb300;border-radius:999px;padding:2px 16px}
+.roof{height:clamp(70px,14vw,120px);margin:0 -3%;position:relative;clip-path:polygon(50% 0,0 100%,100% 100%);background:repeating-linear-gradient(90deg,#ff2b2b 0 30px,#ff6a00 30px 60px)}
+.chim{position:absolute;right:12%;top:-4px;width:34px;height:60px;background:#c0392b;border:4px solid #7a1f12;z-index:-1}
+.house{padding:12px;background:repeating-linear-gradient(90deg,#d98324 0 42px,#b9680f 42px 45px);border:6px solid #7a3f0e;border-radius:6px 6px 18px 18px;box-shadow:0 8px 0 #5a2d08}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.c{position:relative;height:clamp(52px,9.5vw,76px);display:flex;align-items:center;justify-content:center;background:#ffee33;border:4px solid #19c43a;border-radius:14px;font-weight:800;font-size:clamp(26px,5.5vw,42px);color:#2b1400;transition:.15s;user-select:none}
+.c.corner{background:#b6f06a}.c.lab{background:#ffc400}.c.hd{background:#ffe600}
+.c.slot{cursor:pointer}.c.slot:hover{box-shadow:0 0 0 5px #fff,0 0 14px 6px #ff9f00;transform:scale(1.04)}
+.c.ok{background:#10d44a;border-color:#08992f;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.c.bad{background:#ff4d4d;animation:sh .45s}
+@keyframes sh{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.star{position:absolute;top:-12px;left:-8px;font-size:26px;animation:pop .5s}
+@keyframes pop{from{transform:scale(0) rotate(-90deg)}60%{transform:scale(1.6)}}
+.pal{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0 6px;padding:14px;background:rgba(255,255,255,.78);border:5px dashed #ff7a00;border-radius:24px}
+.chip{font:inherit;font-weight:800;font-size:clamp(26px,5.5vw,36px);color:#fff;border:4px solid #fff;border-radius:20px;padding:6px 20px;min-width:74px;cursor:grab;box-shadow:0 6px 0 rgba(0,0,0,.3);text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.chip.sel{transform:scale(1.22) rotate(-4deg);outline:5px solid #222;z-index:2}
+.chip.gone{visibility:hidden}
+.hint{text-align:center;font-weight:800;background:#fff;border-radius:16px;padding:4px 10px;margin:8px 0}
+#toast{position:fixed;left:50%;top:22%;transform:translate(-50%,0) scale(0);z-index:60;background:#fff;border:6px solid #ff3d9a;border-radius:30px;padding:10px 30px;font-size:clamp(30px,8vw,56px);font-weight:800;color:#e4003a;pointer-events:none;white-space:nowrap}
+#toast.show{animation:tp 1.2s}
+@keyframes tp{0%{transform:translate(-50%,0) scale(0)}20%{transform:translate(-50%,0) scale(1.15)}80%{transform:translate(-50%,0) scale(1)}100%{transform:translate(-50%,-30px) scale(0)}}
+#win{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(20,0,60,.55);padding:12px 12px 70px}
+#win.on{display:flex}
+.cf{position:fixed;top:-40px;z-index:45;font-size:28px;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+#by{position:fixed;left:0;right:0;bottom:0;z-index:70;text-align:center;background:#7a2cff;color:#fff;font-weight:800;font-size:clamp(15px,3.6vw,20px);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));border-top:4px solid #ffd400}
+@media print{#bg,#by,.btn,.hint{display:none}body{background:#fff}}
+</style></head><body>
+<div id="bg"></div>
+
+<section class="screen on" id="s0">
+ <div class="card" style="margin-top:30px">
+  <div style="font-size:80px">🏡🐥🌈</div>
+  <h1>خانهٔ حروف و صداها</h1>
+  <p style="font-size:22px;font-weight:800">دکمه‌های رنگی را به خانهٔ درست ببر!<br>هر جواب درست یک ستاره دارد ⭐</p>
+  <button class="btn" onclick="start()">شروع بازی 🎮</button>
+ </div>
+</section>
+
+<section class="screen" id="s1">
+ <div class="hud"><span class="pill">⭐ <b id="sc">۰</b> از ۱۵</span><span class="pill">❌ <b id="er">۰</b></span><button class="btn b3" style="font-size:18px;padding:4px 18px;margin:0" onclick="start()">از اول 🔄</button></div>
+ <div class="roof"><div class="chim"></div></div>
+ <div class="house"><div class="grid" id="g1"></div></div>
+ <div class="hint">۱) یک دکمهٔ رنگی را بزن  ۲) خانهٔ درست را بزن (یا بکش و رها کن)</div>
+ <div class="pal" id="pal"></div>
+</section>
+
+<section class="screen" id="s2">
+ <div class="card" style="padding:10px"><h1 style="font-size:clamp(26px,6vw,42px)">✅ پاسخنامه</h1></div>
+ <div class="roof" style="margin-top:8px"><div class="chim"></div></div>
+ <div class="house"><div class="grid" id="g2"></div></div>
+ <div style="text-align:center;margin-top:10px">
+  <button class="btn" onclick="start()">بازی دوباره 🎮</button>
+  <button class="btn b2" onclick="print()">چاپ 🖨️</button>
+ </div>
+</section>
+
+<div id="win"><div class="card">
+ <div style="font-size:70px">🏆🎉⭐🎉🏆</div>
+ <h1>آفرین قهرمان!</h1>
+ <p style="font-size:24px;font-weight:800">همهٔ خانه‌ها را درست پر کردی!<br>تو فوق‌العاده‌ای! 🥳</p>
+ <button class="btn" onclick="showAns()">دیدن پاسخنامه 📜</button>
+</div></div>
+<div id="toast"></div>
+<div id="by">طراح و آموزگار: شیما محمدی | دبستان دانش</div>
+
+<script>
+const L=['ب','س','د','م','ت'],S=['ا','\u064E','و'];const M={'ب':'ب\u064E\u0640','س':'س\u064E\u0640','ت':'ت\u0640\u064E','م':'م\u0640\u064E'};const K=(l,i)=>i==1&&M[l]?M[l]:l+S[i];const H=['آ ا','ا\u064E ـ\u064E','او ـو'];
+const COL=['#ff1744','#ff6d00','#00b84a','#2979ff','#d500f9','#ff2d95','#00a8c8','#e6a800'];
+const PR=['آفرین! 👏','عالی بود! 🌟','بارک‌الله! 🎈','دمت گرم! 😍','فوق‌العاده! 🚀','درخشیدی! ✨','احسنت! 🏅'];
+const fa=n=>n.toLocaleString('fa-IR');
+const $=i=>document.getElementById(i);
+let sel=null,ok=0,bad=0,ac;
+
+/* background */
+const B=[['☀️',4,3,90],['☁️',30,5,80],['☁️',62,12,64],['🎈',8,30,50],['🎈',88,28,56],['🦋',16,55,40],['🦋',80,50,38],['🐝',92,70,34],['🌈',55,2,70],['🌳',2,66,86],['🌳',84,62,96],['🌻',14,80,48],['🌷',30,86,42],['🌼',68,84,44],['🐥',46,88,46],['🐰',90,86,52],['🍄',6,90,36]];
+B.forEach(([e,x,y,s],i)=>{const d=document.createElement('span');d.textContent=e;d.style.cssText=`left:${x}%;top:${y}%;font-size:${s}px;animation-delay:${i*.3}s`;$('bg').append(d)});
+[['#3fd12c','-20vw'],['#2ab51c','30vw']].forEach(([c,l])=>{const h=document.createElement('div');h.className='hill';h.style.cssText=`background:${c};left:${l}`;$('bg').prepend(h)});
+
+/* sound */
+function snd(notes,type='sine',d=.16){ac=ac||new (window.AudioContext||window.webkitAudioContext)();notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*d;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+d*1.4);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d*1.5)})}
+const good=()=>snd([660,880,1175]),err=()=>snd([190,130],'sawtooth',.2),fan=()=>snd([523,659,784,1047,784,1047,1319],'triangle',.18);
+
+function toast(t){const e=$('toast');e.textContent=t;e.classList.remove('show');void e.offsetWidth;e.classList.add('show')}
+function confetti(n){const em=['🎉','⭐','🎈','🎊','✨','🌟'];for(let i=0;i<n;i++){const d=document.createElement('div');d.className='cf';d.textContent=em[i%6];d.style.left=Math.random()*100+'vw';d.style.animationDuration=2+Math.random()*2.5+'s';document.body.append(d);setTimeout(()=>d.remove(),4800)}}
+function go(i){document.querySelectorAll('.screen').forEach((s,k)=>s.classList.toggle('on',k===i));scrollTo(0,0)}
+
+function table(g,play){
+ g.innerHTML='';
+ const add=(cls,txt,key)=>{const d=document.createElement('div');d.className='c '+cls;d.textContent=txt;if(key)d.dataset.k=key;g.append(d);return d};
+ add('corner','');H.forEach(h=>add('hd',h));
+ L.forEach(l=>{add('lab',l==='د'?l:l+'\u0640');S.forEach((s,i)=>{const k=K(l,i);const c=add(play?'slot':'ok',play?'':k,k);
+  if(play){c.onclick=()=>drop(c);c.ondragover=e=>e.preventDefault();c.ondrop=e=>{e.preventDefault();drop(c)}}
+  else c.insertAdjacentHTML('beforeend','<span class="star">⭐</span>')})});
+}
+
+function start(){
+ ok=bad=0;sel=null;$('sc').textContent=fa(0);$('er').textContent=fa(0);$('win').classList.remove('on');
+ table($('g1'),true);
+ const all=[];L.forEach(l=>S.forEach((s,i)=>all.push(K(l,i))));
+ all.sort(()=>Math.random()-.5);
+ const p=$('pal');p.innerHTML='';
+ all.forEach((k,i)=>{const b=document.createElement('button');b.className='chip';b.textContent=k;b.dataset.k=k;b.style.background=COL[i%8];b.draggable=true;
+  b.onclick=()=>pick(b);b.ondragstart=()=>pick(b);p.append(b)});
+ go(1);
+}
+function pick(b){if(b.classList.contains('gone'))return;ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(sel)sel.classList.remove('sel');sel=b;b.classList.add('sel')}
+function drop(c){
+ if(c.classList.contains('ok'))return;
+ if(!sel){toast('اول یک دکمه رنگی بزن 👇');return}
+ if(sel.dataset.k===c.dataset.k){
+  c.textContent=sel.dataset.k;c.classList.add('ok');c.insertAdjacentHTML('beforeend','<span class="star">⭐</span>');
+  sel.classList.remove('sel');sel.classList.add('gone');sel=null;ok++;$('sc').textContent=fa(ok);good();
+  if(ok===15){fan();confetti(90);setTimeout(()=>$('win').classList.add('on'),900)}
+  else if(ok%3===0&&document.querySelectorAll('.ok').length%3===0){toast('ادامه بده، عالی هستی! 🎉');confetti(20)}
+  else toast(PR[Math.floor(Math.random()*PR.length)]);
+ }else{
+  bad++;$('er').textContent=fa(bad);err();c.classList.add('bad');setTimeout(()=>c.classList.remove('bad'),500);
+  sel.classList.remove('sel');sel=null;toast('دوباره امتحان کن 💪');
+ }
+}
+function showAns(){$('win').classList.remove('on');table($('g2'),false);go(2);confetti(30)}
+</script>
+</body></html>
